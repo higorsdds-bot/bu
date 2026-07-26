@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma surpresa 🎁</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+    animation:flutuar 2s infinite alternate;
+}
+
+@keyframes flutuar{
+    from{transform:translateY(0);}
+    to{transform:translateY(-10px);}
+}
+
+h1{
+    color:#444;
+    margin-bottom:15px;
+}
+
+p{
+    color:#666;
+    margin-bottom:30px;
+}
+
+button{
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ff2957;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.box{
+    background:white;
+    width:90%;
+    max-width:450px;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    animation:pop .4s;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.titulo{
+    font-size:34px;
+    margin:20px 0;
+    color:#ff2d55;
+}
+
+.fechar{
+    margin-top:25px;
+}
+
+.confete{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:cair linear forwards;
+}
+
+@keyframes cair{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h1>🎁 Tenho uma surpresa!</h1>
+
+    <p>
+        Clique no botão abaixo.
+        Prometo que vale a pena 😁
+    </p>
+
+    <button onclick="abrir()">
+        Abrir surpresa
+    </button>
+</div>
+
+<div class="modal" id="modal">
+
+    <div class="box">
+
+        <h2>🤭 Parabéns!!</h2>
+
+        <div class="titulo">
+            🏆 BOBONA DO ANO 🏆
+        </div>
+
+        <p style="font-size:18px">
+            Você clicou achando que era uma surpresa séria... 😂
+        </p>
+
+        <p style="margin-top:15px">
+            Brincadeiraaaa ❤️<br><br>
+            Você é incrível! 😊
+        </p>
+
+        <button class="fechar" onclick="fechar()">
+            😂 Eu aceito
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const cores=[
+"#ff4d6d",
+"#ffd93d",
+"#6bcB77",
+"#4d96ff",
+"#ff8fab",
+"#9d4edd"
+];
+
+function abrir(){
+
+    document.getElementById("modal").classList.add("show");
+
+    for(let i=0;i<180;i++){
+
+        const c=document.createElement("div");
+        c.className="confete";
+
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=cores[Math.floor(Math.random()*cores.length)];
+
+        c.style.animationDuration=(Math.random()*3+2)+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },5000);
+
+    }
+
+}
+
+function fechar(){
+    document.getElementById("modal").classList.remove("show");
+}
+
+</script>
+
+</body>
+</html>
